@@ -1,0 +1,209 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="fr" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Modèle géométrique &mdash; Documentation Ci_info_indus_tutorial </title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=95c83b7e" />
+      <link rel="stylesheet" type="text/css" href="_static/css/custom.css?v=2f145f6b" />
+
+  
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=d1a510d7"></script>
+      <script src="_static/doctools.js?v=9bcbadda"></script>
+      <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="_static/copybutton.js?v=30646c52"></script>
+      <script src="_static/translations.js?v=e6b791cb"></script>
+      <script src="_static/design-tabs.js?v=f930bc37"></script>
+      <script async="async" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Recherche" href="search.html" />
+    <link rel="prev" title="Ci_info_indus_tutorial documentation" href="index.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="index.html" class="icon icon-home">
+            Ci_info_indus_tutorial
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Rechercher docs" aria-label="Rechercher docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Modèle géométrique</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#fermeture-de-boucle">Fermeture de boucle</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#modele-geometrique-direct-mgd">Modèle géométrique direct (MGD)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#modele-geometrique-inverse-mgi">Modèle géométrique inverse (MGI)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#module-pantograph.kinematics">Implémentation</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#pantograph.kinematics.Params"><code class="docutils literal notranslate"><span class="pre">Params</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#pantograph.kinematics.loop_residual"><code class="docutils literal notranslate"><span class="pre">loop_residual()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#pantograph.kinematics.mgd"><code class="docutils literal notranslate"><span class="pre">mgd()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#pantograph.kinematics.mgi"><code class="docutils literal notranslate"><span class="pre">mgi()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#pantograph.kinematics.passive_angles"><code class="docutils literal notranslate"><span class="pre">passive_angles()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#pantograph.kinematics.pen_position"><code class="docutils literal notranslate"><span class="pre">pen_position()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">Ci_info_indus_tutorial</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">Modèle géométrique</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="_sources/modele_geometrique.rst.txt" rel="nofollow"> Afficher la source de la page</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="modele-geometrique">
+<h1>Modèle géométrique<a class="headerlink" href="#modele-geometrique" title="Lien vers cette rubrique"></a></h1>
+<p>Notations : <span class="math notranslate nohighlight">\(A_1=(0,0)\)</span>, <span class="math notranslate nohighlight">\(A_5=(l_0,0)\)</span>, angles mesurés depuis <span class="math notranslate nohighlight">\(\vec{x}_0\)</span>.
+Les articulations <span class="math notranslate nohighlight">\(A_1\)</span> et <span class="math notranslate nohighlight">\(A_5\)</span> sont actives (<span class="math notranslate nohighlight">\(q_1\)</span>, <span class="math notranslate nohighlight">\(q_4\)</span>),
+les autres sont passives (<span class="math notranslate nohighlight">\(q_2\)</span>, <span class="math notranslate nohighlight">\(q_3\)</span>).</p>
+<section id="fermeture-de-boucle">
+<h2>Fermeture de boucle<a class="headerlink" href="#fermeture-de-boucle" title="Lien vers cette rubrique"></a></h2>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{cases}
+l_1\cos q_1 + l_2\cos q_2 + l_3\cos q_3 - l_4\cos q_4 - l_0 = 0\\
+l_1\sin q_1 + l_2\sin q_2 + l_3\sin q_3 - l_4\sin q_4 = 0
+\end{cases}\end{split}\]</div>
+</section>
+<section id="modele-geometrique-direct-mgd">
+<h2>Modèle géométrique direct (MGD)<a class="headerlink" href="#modele-geometrique-direct-mgd" title="Lien vers cette rubrique"></a></h2>
+<p>Connaissant <span class="math notranslate nohighlight">\((q_1,q_4)\)</span> :</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}A_2 = l_1\cos q_1; \sin q_1,\qquad
+A_4 = \begin{pmatrix} l_0 + l_4\cos q_4\\ l_4\sin q_4\end{pmatrix}\end{split}\]</div>
+<p><span class="math notranslate nohighlight">\(A_3\)</span> est à l’intersection des cercles de centres <span class="math notranslate nohighlight">\(A_2\)</span>, <span class="math notranslate nohighlight">\(A_4\)</span>
+et de rayons <span class="math notranslate nohighlight">\(l_2\)</span>, <span class="math notranslate nohighlight">\(l_3\)</span>. Avec <span class="math notranslate nohighlight">\(d=\|A_4-A_2\|\)</span>,
+<span class="math notranslate nohighlight">\(\vec u=(A_4-A_2)/d\)</span> et <span class="math notranslate nohighlight">\(\vec n\)</span> le vecteur <span class="math notranslate nohighlight">\(\vec u\)</span> tourné de 90° :</p>
+<div class="math notranslate nohighlight">
+\[a=\frac{l_2^2-l_3^2+d^2}{2d},\qquad h=\sqrt{l_2^2-a^2},\qquad
+A_3 = A_2 + a\,\vec u + h\,\vec n\]</div>
+<p>La solution existe si <span class="math notranslate nohighlight">\(|l_2-l_3|\le d\le l_2+l_3\)</span>.</p>
+</section>
+<section id="modele-geometrique-inverse-mgi">
+<h2>Modèle géométrique inverse (MGI)<a class="headerlink" href="#modele-geometrique-inverse-mgi" title="Lien vers cette rubrique"></a></h2>
+<p>Connaissant <span class="math notranslate nohighlight">\(A_3=(x,y)\)</span>, avec <span class="math notranslate nohighlight">\(r_1=\|A_3-A_1\|\)</span> et <span class="math notranslate nohighlight">\(r_4=\|A_3-A_5\|\)</span> :</p>
+<div class="math notranslate nohighlight">
+\[q_1 = \operatorname{atan2}(y,x) + \arccos\frac{l_1^2+r_1^2-l_2^2}{2\,l_1\,r_1}\]</div>
+<div class="math notranslate nohighlight">
+\[q_4 = \operatorname{atan2}(y,x-l_0) - \arccos\frac{l_4^2+r_4^2-l_3^2}{2\,l_4\,r_4}\]</div>
+<p>Les signes <span class="math notranslate nohighlight">\(+\)</span> et <span class="math notranslate nohighlight">\(-\)</span> correspondent à la configuration du schéma.</p>
+</section>
+<section id="module-pantograph.kinematics">
+<span id="implementation"></span><h2>Implémentation<a class="headerlink" href="#module-pantograph.kinematics" title="Lien vers cette rubrique"></a></h2>
+<p>Modèle géométrique du pantographe à 5 barres.</p>
+<p>Convention (schéma cinématique) : A1 = origine, A5 = (l0, 0).
+Tous les angles sont en radians, mesurés depuis l’axe x0.
+q1 et q4 sont les angles moteurs, q2 et q3 les angles des barres l2 et l3.
+Longueurs en mm.</p>
+<dl class="py class">
+<dt class="sig sig-object py" id="pantograph.kinematics.Params">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">pantograph.kinematics.</span></span><span class="sig-name descname"><span class="pre">Params</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">l0</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">137.98</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">l1</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">80.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">l2</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">157.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">l3</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">147.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">l4</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">79.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">pen_x</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">pen_y</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0.0</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#pantograph.kinematics.Params" title="Lien vers cette définition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="pantograph.kinematics.loop_residual">
+<span class="sig-prename descclassname"><span class="pre">pantograph.kinematics.</span></span><span class="sig-name descname"><span class="pre">loop_residual</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">q1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">q2</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">q3</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">q4</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">p</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#pantograph.kinematics.Params" title="pantograph.kinematics.Params"><span class="pre">Params</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">Params(l0=137.98,</span> <span class="pre">l1=80.0,</span> <span class="pre">l2=157.0,</span> <span class="pre">l3=147.0,</span> <span class="pre">l4=79.0,</span> <span class="pre">pen_x=0.0,</span> <span class="pre">pen_y=0.0)</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#pantograph.kinematics.loop_residual" title="Lien vers cette définition"></a></dt>
+<dd><p>Équivalent de <code class="docutils literal notranslate"><span class="pre">FonctionF</span></code> MATLAB : fermeture de la boucle A1-A2-A3-A4-A5.</p>
+<p>Vaut [0, 0] si la configuration est géométriquement cohérente.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="pantograph.kinematics.mgd">
+<span class="sig-prename descclassname"><span class="pre">pantograph.kinematics.</span></span><span class="sig-name descname"><span class="pre">mgd</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">q1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">q4</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">p</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#pantograph.kinematics.Params" title="pantograph.kinematics.Params"><span class="pre">Params</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">Params(l0=137.98,</span> <span class="pre">l1=80.0,</span> <span class="pre">l2=157.0,</span> <span class="pre">l3=147.0,</span> <span class="pre">l4=79.0,</span> <span class="pre">pen_x=0.0,</span> <span class="pre">pen_y=0.0)</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">elbow</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">1</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#pantograph.kinematics.mgd" title="Lien vers cette définition"></a></dt>
+<dd><p>Modèle géométrique direct : (q1, q4) -&gt; (A2, A3, A4).</p>
+<p><code class="docutils literal notranslate"><span class="pre">elbow=+1</span></code> : A3 au-dessus de la droite A2-A4 (configuration du schéma).</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="pantograph.kinematics.mgi">
+<span class="sig-prename descclassname"><span class="pre">pantograph.kinematics.</span></span><span class="sig-name descname"><span class="pre">mgi</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">A3</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">p</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#pantograph.kinematics.Params" title="pantograph.kinematics.Params"><span class="pre">Params</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">Params(l0=137.98,</span> <span class="pre">l1=80.0,</span> <span class="pre">l2=157.0,</span> <span class="pre">l3=147.0,</span> <span class="pre">l4=79.0,</span> <span class="pre">pen_x=0.0,</span> <span class="pre">pen_y=0.0)</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#pantograph.kinematics.mgi" title="Lien vers cette définition"></a></dt>
+<dd><p>Modèle géométrique inverse du point A3 : A3 -&gt; (q1, q4).</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="pantograph.kinematics.passive_angles">
+<span class="sig-prename descclassname"><span class="pre">pantograph.kinematics.</span></span><span class="sig-name descname"><span class="pre">passive_angles</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">q1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">q4</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">p</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#pantograph.kinematics.Params" title="pantograph.kinematics.Params"><span class="pre">Params</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">Params(l0=137.98,</span> <span class="pre">l1=80.0,</span> <span class="pre">l2=157.0,</span> <span class="pre">l3=147.0,</span> <span class="pre">l4=79.0,</span> <span class="pre">pen_x=0.0,</span> <span class="pre">pen_y=0.0)</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">elbow</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">1</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#pantograph.kinematics.passive_angles" title="Lien vers cette définition"></a></dt>
+<dd><p>Angles passifs (q2, q3) : directions de A2-&gt;A3 et A3-&gt;A4.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="pantograph.kinematics.pen_position">
+<span class="sig-prename descclassname"><span class="pre">pantograph.kinematics.</span></span><span class="sig-name descname"><span class="pre">pen_position</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">q1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">q4</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">p</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#pantograph.kinematics.Params" title="pantograph.kinematics.Params"><span class="pre">Params</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">Params(l0=137.98,</span> <span class="pre">l1=80.0,</span> <span class="pre">l2=157.0,</span> <span class="pre">l3=147.0,</span> <span class="pre">l4=79.0,</span> <span class="pre">pen_x=0.0,</span> <span class="pre">pen_y=0.0)</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">elbow</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">1</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#pantograph.kinematics.pen_position" title="Lien vers cette définition"></a></dt>
+<dd><p>Position du crayon (solidaire de la barre l2, décalé par rapport à A3).</p>
+</dd></dl>
+
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Pied de page">
+        <a href="index.html" class="btn btn-neutral float-left" title="Ci_info_indus_tutorial documentation" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Précédent</a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, Ilkan CAKIR.</p>
+  </div>
+
+  Compilé avec <a href="https://www.sphinx-doc.org/">Sphinx</a> en utilisant un
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">thème</a>
+    fourni par <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>
